@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TranceWork meets ZZR-Management | Dr. Sollmann &amp; Colleagues</title>
+<meta name="description" content="Ein Gesundheitsberatungs- und Entwicklungskonzept für die betriebliche Praxis. Tragen Sie Ihre E-Mail-Adresse ein und erhalten Sie den vollständigen Beitrag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#5688a3;
+    --blue-deep:#2f5468;
+    --yellow:#fcf251;
+    --ice:#f2f7f9;
+    --white:#ffffff;
+    --text:#2b3e4a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+  body{
+    font-family:'Barlow',sans-serif;
+    color:var(--text);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.kicker{font-family:'Barlow Semi Condensed',sans-serif;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--blue);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    padding:0 24px;
+  }
+  .hero-top{
+    max-width:1060px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding-top:28px;
+    gap:16px;
+  }
+  .wordmark{
+    font-family:'Barlow Semi Condensed',sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:.04em;
+    line-height:1.25;
+  }
+  .wordmark span{color:var(--yellow);}
+  .wordmark small{
+    display:block;
+    font-family:'Barlow',sans-serif;
+    font-weight:400;
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    opacity:.85;
+    margin-top:2px;
+  }
+  .seal{
+    border:1.5px solid var(--yellow);
+    border-radius:50%;
+    width:108px;height:108px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family:'Barlow Semi Condensed',sans-serif;
+    font-size:.56rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    line-height:1.55;
+    color:var(--yellow);
+    flex-shrink:0;
+  }
+  .seal .seal-divider{
+    width:18px;height:1.5px;
+    background:var(--yellow);
+    margin:5px 0;
+  }
+  .hero-content{
+    max-width:760px;
+    margin:0 auto;
+    text-align:center;
+    padding:64px 0 200px;
+  }
+  .kicker{
+    color:var(--yellow);
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:.8rem;
+    margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem, 4.5vw, 3.1rem);
+    font-weight:700;
+    line-height:1.15;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--yellow);
+  }
+  .hero .sub{
+    font-size:clamp(1rem, 2vw, 1.2rem);
+    opacity:.92;
+    max-width:600px;
+    margin:0 auto 36px;
+  }
+  .hero-cta{
+    display:inline-block;
+    background:var(--yellow);
+    color:var(--blue-deep);
+    font-family:'Barlow Semi Condensed',sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:.03em;
+    padding:15px 38px;
+    border-radius:6px;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .hero-cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .hero-cta:focus-visible{outline:3px solid var(--white);outline-offset:3px;}
+
+  /* low-poly mountains */
+  .mountains{
+    position:absolute;
+    bottom:-1px;left:0;right:0;
+    width:100%;
+    display:block;
+    pointer-events:none;
+  }
+
+  /* ---------- TEASER ---------- */
+  .section{padding:72px 24px;}
+  .narrow{max-width:680px;margin:0 auto;}
+  .section-label{
+    font-family:'Barlow Semi Condensed',sans-serif;
+    color:var(--blue);
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    font-size:.78rem;
+    margin-bottom:14px;
+  }
+  .section-label::before{
+    content:"";
+    display:inline-block;
+    width:9px;height:9px;
+    background:var(--yellow);
+    border-radius:50%;
+    margin-right:10px;
+    vertical-align:1px;
+  }
+  .section h2{
+    font-size:clamp(1.5rem, 3vw, 2rem);
+    font-weight:700;
+    color:var(--blue-deep);
+    line-height:1.2;
+    margin-bottom:22px;
+  }
+  .section p{margin-bottom:18px;font-size:1.05rem;}
+  .pullquote{
+    border-left:4px solid var(--yellow);
+    padding:6px 0 6px 22px;
+    margin:30px 0;
+    font-family:'Barlow Semi Condensed',sans-serif;
+    font-size:1.3rem;
+    font-weight:600;
+    line-height:1.4;
+    color:var(--blue-deep);
+  }
+
+  /* ---------- WAS SIE ERWARTET ---------- */
+  .expect{background:var(--ice);}
+  .expect-grid{
+    max-width:680px;
+    margin:36px auto 0;
+    display:grid;
+    gap:26px;
+  }
+  .expect-item{display:flex;gap:18px;align-items:flex-start;}
+  .expect-num{
+    font-family:'Barlow Semi Condensed',sans-serif;
+    font-weight:700;
+    font-size:1.9rem;
+    color:var(--blue);
+    line-height:1;
+    min-width:46px;
+    position:relative;
+    padding-top:2px;
+  }
+  .expect-num::after{
+    content:"";
+    display:block;
+    width:26px;height:4px;
+    background:var(--yellow);
+    margin-top:8px;
+  }
+  .expect-item h3{
+    font-size:1.1rem;
+    font-weight:600;
+    color:var(--blue-deep);
+    margin-bottom:4px;
+  }
+  .expect-item p{font-size:.98rem;margin:0;}
+
+  /* ---------- FORM ---------- */
+  .ueberblick{background:var(--ice);}
+
+  .signup{background:var(--blue);color:var(--white);position:relative;}
+  .signup .section-label{color:var(--yellow);}
+  .signup h2{color:var(--white);}
+  .signup p{opacity:.92;}
+  .form-card{
+    background:var(--white);
+    border-radius:10px;
+    padding:34px 30px;
+    margin-top:34px;
+    box-shadow:0 12px 36px rgba(0,0,0,.16);
+  }
+  .form-card label{
+    display:block;
+    font-family:'Barlow Semi Condensed',sans-serif;
+    font-weight:600;
+    color:var(--blue-deep);
+    font-size:.92rem;
+    letter-spacing:.04em;
+    margin-bottom:8px;
+  }
+  .form-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .form-card input[type="email"]{
+    flex:1 1 280px;
+    font-family:'Barlow',sans-serif;
+    font-size:1rem;
+    padding:14px 16px;
+    border:2px solid #d3e0e7;
+    border-radius:6px;
+    color:var(--text);
+  }
+  .form-card input[type="email"]:focus-visible{
+    outline:none;
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(86,136,163,.25);
+  }
+  .form-card button{
+    background:var(--yellow);
+    color:var(--blue-deep);
+    border:none;
+    border-radius:6px;
+    font-family:'Barlow Semi Condensed',sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    letter-spacing:.03em;
+    padding:14px 30px;
+    cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .form-card button:hover{transform:translateY(-2px);}
+  .form-card button:focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px;}
+  .privacy-note{
+    font-size:.82rem;
+    color:#5d7280;
+    margin-top:14px;
+    line-height:1.5;
+  }
+  .privacy-note a{color:var(--blue-deep);}
+  .form-success{
+    display:none;
+    background:#eef9f0;
+    border:2px solid #5ba872;
+    color:#2c5e3c;
+    border-radius:6px;
+    padding:16px 18px;
+    font-weight:500;
+    margin-top:16px;
+  }
+  .gotcha{position:absolute;left:-9999px;}
+
+  /* ---------- RECHTLICHES ---------- */
+  .legal{
+    background:var(--white);
+    padding:48px 24px;
+    border-top:1px solid #e3ecf1;
+  }
+  .legal details{
+    max-width:680px;
+    margin:0 auto 14px;
+    border:1px solid #e3ecf1;
+    border-radius:8px;
+    background:var(--white);
+  }
+  .legal summary{
+    font-family:'Barlow Semi Condensed',sans-serif;
+    font-weight:600;
+    color:var(--blue-deep);
+    font-size:1rem;
+    padding:16px 20px;
+    cursor:pointer;
+    list-style:none;
+  }
+  .legal summary::-webkit-details-marker{display:none;}
+  .legal summary::before{
+    content:"+";
+    color:var(--blue);
+    font-weight:700;
+    margin-right:12px;
+  }
+  .legal details[open] summary::before{content:"–";}
+  .legal summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:8px;}
+  .legal-body{
+    padding:0 20px 22px;
+    font-size:.88rem;
+    color:#4a5d68;
+    line-height:1.65;
+  }
+  .legal-body h3{
+    font-size:.95rem;
+    color:var(--blue-deep);
+    margin:18px 0 6px;
+  }
+  .legal-body h3:first-child{margin-top:0;}
+  .legal-body p{margin-bottom:10px;font-size:.88rem;}
+  .legal-body a{color:var(--blue-deep);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--blue-deep);
+    color:var(--white);
+    padding:36px 24px;
+    text-align:center;
+    font-size:.88rem;
+  }
+  footer .wordmark{font-size:.95rem;margin-bottom:10px;}
+  footer nav{margin-top:12px;}
+  footer a{
+    color:var(--yellow);
+    text-decoration:none;
+    margin:0 12px;
+  }
+  footer a:hover{text-decoration:underline;}
+  footer a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;}
+  .footer-fineprint{opacity:.65;margin-top:14px;font-size:.78rem;}
+
+  @media (max-width:560px){
+    .seal{width:94px;height:94px;font-size:.5rem;padding:10px;}
+    .hero-content{padding:48px 0 150px;}
+    .section{padding:56px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-top">
+    <div class="wordmark">
+      Dr. Sollmann <span>&amp;</span> Colleagues
+      <small>Psychological Services</small>
+    </div>
+    <div class="seal" aria-label="Wissenschaftlich fundiert, nachhaltig wirksam">
+      <span>Wissenschaftlich<br>fundiert</span>
+      <span class="seal-divider"></span>
+      <span>Nachhaltig<br>wirksam</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="kicker">Neuer Fachbeitrag · Vorabzug</p>
+    <h1>TranceWork als Unterstützung für das BGM &ndash; <em>&bdquo;das brauchen wir bei uns nicht!&ldquo;</em></h1>
+    <p class="sub">Ein Gesundheitsberatungs- und Entwicklungskonzept für die betriebliche Praxis. Lesen Sie hier den Überblick &ndash; und erhalten Sie den vollständigen Beitrag bequem per E-Mail.</p>
+    <a class="hero-cta" href="#anmeldung">Vollständigen Beitrag erhalten</a>
+  </div>
+
+  <svg class="mountains" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,180 0,120 180,60 340,130 480,80 640,150 820,70 1000,140 1180,90 1320,130 1440,100 1440,180" fill="#4a7791"/>
+    <polygon points="0,180 0,150 220,100 400,160 560,120 760,170 940,110 1120,160 1300,120 1440,150 1440,180" fill="#3c6680"/>
+    <polygon points="0,180 0,168 260,135 480,178 700,150 920,178 1140,148 1340,172 1440,160 1440,180" fill="#ffffff"/>
+  </svg>
+</header>
+
+<!-- ================= TEASER ================= -->
+<section class="section ueberblick">
+  <div class="narrow">
+    <p class="section-label">Überblick</p>
+    <h2>Warum Unternehmen jetzt handeln sollten</h2>
+    <p>Digitalisierung und Globalisierung verändern die Anforderungen an Mitarbeitende grundlegend. Das betriebliche Gesundheitsmanagement steht vor der Aufgabe, auf diesen Wandel zu reagieren und die Resilienz der Belegschaft gezielt zu fördern.</p>
+    <p>Der Beitrag stellt ein integratives Gesundheitsberatungs- und Entwicklungskonzept vor, das aus zwei Elementen besteht: <strong>TranceWork</strong>, einer Coaching-Methode, die neurobiologische Erkenntnisse und jahrzehntelange Praxiserfahrung konsequent nutzt &ndash; und dem <strong>ZZR-Management-Modell</strong>, das Zeit, Ziele und Ressourcen in ein messbares Steuerungssystem mit betriebswirtschaftlichen Kennzahlen überführt.</p>
+    <div class="pullquote">Nicht unbegrenzte Ressourcen erzeugen Exzellenz, sondern die intelligente Regulation begrenzter Ressourcen innerhalb begrenzter Zeit.</div>
+    <p>Adressaten sind Entscheidungsträgerinnen und Entscheidungsträger im betrieblichen Gesundheitsmanagement, im Human-Resource- und Talent-Management sowie Mitarbeitende in der Personalentwicklung.</p>
+  </div>
+</section>
+
+<!-- ================= WAS SIE ERWARTET ================= -->
+<section class="section expect">
+  <div class="narrow">
+    <p class="section-label">Im vollständigen Beitrag</p>
+    <h2>Das erwartet Sie</h2>
+  </div>
+  <div class="expect-grid">
+    <div class="expect-item">
+      <div class="expect-num">1</div>
+      <div>
+        <h3>Die Welt im Wandel &ndash; Gesundheit im Brennpunkt</h3>
+        <p>Wie sich Anforderungen, Wertesysteme und das Verständnis von Gesundheit in der Arbeitswelt verändert haben &ndash; und was das für das BGM bedeutet.</p>
+      </div>
+    </div>
+    <div class="expect-item">
+      <div class="expect-num">2</div>
+      <div>
+        <h3>Was es kostet, nichts zu tun</h3>
+        <p>Produktionsausfälle durch Arbeitsunfähigkeit verursachten 2024 einen geschätzten volkswirtschaftlichen Schaden von 134 Milliarden Euro (BAuA). Der Beitrag zeigt, wo Prävention ansetzt, bevor aus Warnsignalen Fehlzeiten werden.</p>
+      </div>
+    </div>
+    <div class="expect-item">
+      <div class="expect-num">3</div>
+      <div>
+        <h3>TranceWork und das Stufenmodell</h3>
+        <p>Ein systematischer Ansatz, der Erkenntnisse aus Neurowissenschaft, Lern- und Kommunikationspsychologie und Psychotherapie verbindet &ndash; in dieser Kombination wird er sonst nicht angeboten.</p>
+      </div>
+    </div>
+    <div class="expect-item">
+      <div class="expect-num">4</div>
+      <div>
+        <h3>Das ZZR-Management-Modell</h3>
+        <p>Zeit, Ziele und Ressourcen als Steuerungselement &ndash; inklusive Kennzahlensystem, mit dem sich Zielerreichung, Effizienz und Belastung messbar machen lassen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANMELDUNG ================= -->
+<section class="section signup" id="anmeldung">
+  <div class="narrow">
+    <p class="section-label">Vollständiger Beitrag</p>
+    <h2>Weiterlesen per E-Mail</h2>
+    <p>Tragen Sie Ihre E-Mail-Adresse ein und Sie erhalten den vollständigen Beitrag direkt in Ihr Postfach.</p>
+
+    <div class="form-card">
+      <!-- Formspree-Formular: Eintragungen gehen an dein Formspree-Konto -->
+      <form id="signup-form" action="https://formspree.io/f/xojzlpzz" method="POST">
+        <label for="email">Ihre E-Mail-Adresse</label>
+        <div class="form-row">
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@unternehmen.de">
+          <button type="submit">Beitrag anfordern</button>
+        </div>
+        <input type="text" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="Neue Anfrage: TranceWork-Fachbeitrag">
+        <p class="privacy-note">Wir verwenden Ihre E-Mail-Adresse ausschließlich, um Ihnen den Beitrag zuzusenden. Keine Weitergabe an Dritte, kein Newsletter. Weitere Informationen in unserer <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+        <div class="form-success" id="success-msg" role="status">Vielen Dank! Ihre Anfrage ist eingegangen. Sie erhalten den Beitrag in Kürze per E-Mail.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECHTLICHES ================= -->
+<section class="legal">
+  <details id="impressum">
+    <summary>Impressum</summary>
+    <div class="legal-body">
+      <h3>Dr. Sollmann &amp; Colleagues (Beratungsinstitut im Gesundheitsmanagement)</h3>
+      <p>Geschäftsführender Inhaber:<br>
+      Dr. Christoph Sollmann<br>
+      An der Pappel 28<br>
+      47804 Krefeld</p>
+      <p><strong>Kontakt</strong><br>
+      Telefon: +49 (0)2151 &ndash; 3620922<br>
+      Telefax: +49 (0)2151 &ndash; 3620923<br>
+      E-Mail: <a href="mailto:cs@training-coaching.com">cs@training-coaching.com</a></p>
+      <p><strong>Europäische Zertifizierung</strong><br>
+      in Arbeits- und Organisationspsychologie, Klinischer und Gesundheitspsychologie (EFPA)</p>
+      <p><strong>Umsatzsteuer-ID</strong><br>
+      Umsatzsteuer-Identifikationsnummer gemäß &sect; 27 a Umsatzsteuergesetz:<br>
+      DE 194108259</p>
+
+      <h3>Praxis am Forstwald (Medizinisch-Psychotherapeutisches Zentrum)</h3>
+      <p>Praxisinhaber:<br>
+      Dr. Christoph Sollmann<br>
+      An der Pappel 28<br>
+      47804 Krefeld</p>
+      <p><strong>Kontakt</strong><br>
+      Telefon: +49 (0)2151 &ndash; 3620921<br>
+      Telefax: +49 (0)2151 &ndash; 3620923<br>
+      E-Mail: <a href="mailto:praxis.sollmann@gmx.de">praxis.sollmann@gmx.de</a></p>
+      <p><strong>Aufsichtsbehörde</strong><br>
+      Psychotherapeutenkammer NRW<br>
+      Willstätterstraße 10<br>
+      40549 Düsseldorf<br>
+      Tel.: 0211/52 28 47-0<br>
+      <a href="https://www.ptk-nrw.de" target="_blank" rel="noopener">https://www.ptk-nrw.de</a></p>
+      <p><strong>Berufsbezeichnung und berufsrechtliche Regelungen</strong><br>
+      Berufsbezeichnung: Diplom-Psychologe<br>
+      Zuständige Kammer: Psychotherapeutenkammer NRW, Willstätterstraße 10, 40549 Düsseldorf, Tel.: 0211/52 28 47-0<br>
+      Verliehen in: Deutschland<br>
+      Arztnummer: 767425168</p>
+      <p>Es gelten folgende berufsrechtliche Regelungen: Berufsordnung der Ärztekammer Nordrhein, Heilberufe-Gesetz des Landes NRW, einsehbar unter: <a href="https://www.aekno.de/aerzte/rechtsgrundlagen/heilberufsgesetz-nrw" target="_blank" rel="noopener">https://www.aekno.de/aerzte/rechtsgrundlagen/heilberufsgesetz-nrw</a></p>
+      <p><strong>Verbraucherstreitbeilegung/Universalschlichtungsstelle</strong><br>
+      Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    </div>
+  </details>
+
+  <details id="datenschutz">
+    <summary>Datenschutz</summary>
+    <div class="legal-body">
+      <h3>Datenschutzhinweis für diese Seite</h3>
+      <p><strong>Verantwortlicher:</strong> Dr. Christoph Sollmann, Dr. Sollmann &amp; Colleagues, An der Pappel 28, 47804 Krefeld, E-Mail: <a href="mailto:cs@training-coaching.com">cs@training-coaching.com</a></p>
+      <p><strong>Zweck der Datenverarbeitung:</strong> Wenn Sie das Formular auf dieser Seite nutzen, verarbeiten wir Ihre E-Mail-Adresse ausschließlich, um Ihnen den angeforderten Fachbeitrag zuzusenden. Eine Weitergabe an Dritte zu Werbezwecken oder die Aufnahme in einen Newsletter-Verteiler erfolgt nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Erfüllung Ihrer Anfrage).</p>
+      <p><strong>Formularverarbeitung:</strong> Für die technische Übermittlung des Formulars nutzen wir den Dienst Formspree (Formspree Inc., USA). Ihre Eingaben werden dabei an Formspree übertragen und an uns weitergeleitet. Weitere Informationen finden Sie in der Datenschutzerklärung von Formspree: <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">formspree.io/legal/privacy-policy</a></p>
+      <p><strong>Speicherdauer:</strong> Ihre E-Mail-Adresse wird gelöscht, sobald der Zweck der Verarbeitung entfällt, also nach Zusendung des Beitrags und Ablauf etwaiger Rückfragen.</p>
+      <p><strong>Ihre Rechte:</strong> Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer personenbezogenen Daten sowie ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde. Wenden Sie sich dazu an die oben genannte Kontaktadresse.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wordmark">
+    Dr. Sollmann <span>&amp;</span> Colleagues
+    <small>Psychological Services</small>
+  </div>
+  <p>Kontakt: <a href="mailto:info@training-coaching.com">info@training-coaching.com</a></p>
+  <nav>
+    <a href="#impressum">Impressum</a>
+    <a href="#datenschutz">Datenschutz</a>
+  </nav>
+  <p class="footer-fineprint">&copy; 2026 Dr. Sollmann &amp; Colleagues &ndash; Psychological Services</p>
+</footer>
+
+<script>
+  // Formular per AJAX absenden, damit die Seite nicht verlassen wird
+  const form = document.getElementById('signup-form');
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const data = new FormData(form);
+    try{
+      const res = await fetch(form.action, {
+        method:'POST',
+        body:data,
+        headers:{'Accept':'application/json'}
+      });
+      if(res.ok){
+        form.querySelector('.form-row').style.display='none';
+        document.getElementById('success-msg').style.display='block';
+      }else{
+        alert('Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.');
+      }
+    }catch(err){
+      alert('Verbindungsfehler. Bitte versuchen Sie es noch einmal.');
+    }
+  });
+
+  // Impressum/Datenschutz beim Klick auf Footer-Links automatisch aufklappen
+  document.querySelectorAll('a[href="#impressum"], a[href="#datenschutz"]').forEach(function(link){
+    link.addEventListener('click', function(){
+      const target = document.querySelector(link.getAttribute('href'));
+      if(target && target.tagName === 'DETAILS'){ target.open = true; }
+    });
+  });
+</script>
+
+</body>
+</html>
